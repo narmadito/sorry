@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Challenges</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .dark-theme {
+      background-color: #333;
+      color: white;
+    }
+
+    button {
+      margin: 5px 0;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>UL / LI Challenge</h2>
+  <ul id="list"></ul>
+
+  <hr>
+  <h1>Dark Mode Toggle</h1>
+  <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Doloremque, libero! Id tempora vitae aliquam voluptate expedita quasi perspiciatis qui soluta? Ipsum natus quisquam accusantium maiores impedit voluptas doloribus libero quod.</p>
+  <button id="themeBtn">Dark Mode</button>
+
+  <hr>
+
+  <h2>Counter</h2>
+  <h1 id="count">0</h1>
+  <button id="plus">+</button>
+  <button id="minus">-</button>
+
+  <hr>
+
+  <h2>Input Mirror</h2>
+  <input type="text" id="textInput">
+  <button id="showText">Show</button>
+  <h3 id="result"></h3>
+
+  <script>
+    const ul = document.getElementById("list");
+
+    for (let i = 1; i <= 5; i++) {
+      const li = document.createElement("li");
+      li.innerText = "Item " + i;
+      ul.appendChild(li);
+    }
+
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-theme");
+
+      if (document.body.classList.contains("dark-theme")) {
+        themeBtn.innerText = "Light Mode";
+      } else {
+        themeBtn.innerText = "Dark Mode";
+      }
+    });
+
+    let count = 0;
+    const countEl = document.getElementById("count");
+
+    document.getElementById("plus").addEventListener("click", () => {
+      count++;
+      countEl.innerText = count;
+    });
+
+    document.getElementById("minus").addEventListener("click", () => {
+      count--;
+      countEl.innerText = count;
+    });
+
+    document.getElementById("showText").addEventListener("click", () => {
+      const input = document.getElementById("textInput").value;
+      const result = document.getElementById("result");
+
+      if (input === "") {
+        alert("sheiyvanet text");
+      } else {
+        result.innerText = input;
+      }
+    });
+  </script>
+
+</body>
+</html>
